@@ -1,0 +1,5 @@
+- name: configure DB server
+  hosts: DB
+  become: yes
+  roles: # instead of using tasks we are using roles
+  - db
