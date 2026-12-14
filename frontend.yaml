@@ -1,0 +1,5 @@
+- name: configure frontend server
+  hosts: frontend
+  become: yes
+  roles: # instead of using tasks we are using roles
+  - frontend
