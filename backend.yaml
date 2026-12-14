@@ -1,0 +1,5 @@
+- name: configure backend server
+  hosts: backend
+  become: yes
+  roles: # instead of using tasks we are using roles
+  - backend
