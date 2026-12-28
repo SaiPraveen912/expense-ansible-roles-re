@@ -1,0 +1,20 @@
+- name: Create ec2 and r53 records
+  hosts: localhost
+  vars:
+    zone: daws-78s.shop
+  tasks:
+  - name: create ec2 instances
+    amazon.aws.ec2_instance:
+      instance_type: t3.micro
+      name: "{{ item }}" # Here db, backend, frontend gets set from below loop
+      security_group: allow_everything # rwplace with your AWS values
+      image_id: ami-0055977a6e828a4f4
+      tags:
+        Name: "{{ item }}" # Here db, backend, frontend gets set from below loop
+    loop:
+    - db
+    - backend
+    - frontend
+    register: ec2_instances_info
+
+
