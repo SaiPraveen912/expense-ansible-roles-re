@@ -24,7 +24,7 @@
       msg: "Output: {{ ec2_instances_info }}"
 
   - name: create r53 records
-    amazon.aws.rote53:
+    amazon.aws.route53:
       state: present
       zone: "{{ zone }}"
       record: "{{ item }}.{{ zone }}"
